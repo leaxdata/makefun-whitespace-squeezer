@@ -2,22 +2,23 @@ const fs = require('fs');
 const name = fs.readdirSync('/input')[0];
 const buf = fs.readFileSync('/input/' + name);
 let w = 0;
-let pendingSpace = false;
-let lineStart = true;
-for (let r = 0; r < buf.length; r++) {
+let pendingSpace = 0;
+let lineStart = 1;
+const n = buf.length;
+for (let r = 0; r < n; r++) {
   const c = buf[r];
   if (c === 32 || c === 9) {
-    if (!lineStart) pendingSpace = true;
+    if (!lineStart) pendingSpace = 1;
   } else if (c === 10) {
-    pendingSpace = false;
-    lineStart = true;
+    pendingSpace = 0;
+    lineStart = 1;
     buf[w++] = 10;
   } else {
     if (pendingSpace) {
       buf[w++] = 32;
-      pendingSpace = false;
+      pendingSpace = 0;
     }
-    lineStart = false;
+    lineStart = 0;
     buf[w++] = c;
   }
 }
