@@ -1,6 +1,6 @@
-const fs = require('fs');
-const name = fs.readdirSync('/input')[0];
-const buf = fs.readFileSync('/input/' + name);
+const { readdirSync, readFileSync, writeFileSync } = require('fs');
+const name = readdirSync('/input')[0];
+const buf = readFileSync('/input/' + name);
 let w = 0;
 let pendingSpace = 0;
 let lineStart = 1;
@@ -22,4 +22,4 @@ for (let r = 0; r < n; r++) {
     buf[w++] = c;
   }
 }
-fs.writeFileSync('/output/' + name.slice(0, -3) + '.out', buf.subarray(0, w));
+writeFileSync('/output/' + name.slice(0, -3) + '.out', buf.subarray(0, w));
